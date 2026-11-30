@@ -6,3 +6,4 @@
 
 - [ЛР1. Сокеты](laboratory_work_1/report.md)
 - [ЛР2. Простой сайт на Django](laboratory_work_2/report.md)
+- [ЛР3. Аэропорт. Django REST Framework](laboratory_work_3/report.md)

@@ -1,6 +1,10 @@
 site_name: Веб-программирование. Медолазов Андрей. K3341
 docs_dir: students/K3341/Medolazov_Andrey
 use_directory_urls: false
+exclude_docs: |
+  laboratory_work_3/.local_review/
+  laboratory_work_3/for_teacher/
+  laboratory_work_3/*_feedback.zip
 theme:
   name: material
   language: ru
@@ -10,3 +14,9 @@ nav:
       - Отчет: laboratory_work_1/report.md
   - ЛР2:
       - Отчет: laboratory_work_2/report.md
+  - ЛР3:
+      - Отчет: laboratory_work_3/report.md
+      - Модель базы данных: laboratory_work_3/schema.md
+      - Документация API: laboratory_work_3/api.md
+      - Практическая 3.1: laboratory_work_3/practice1.md
+      - Практическая 3.2: laboratory_work_3/practice2.md

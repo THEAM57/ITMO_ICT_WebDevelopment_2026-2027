@@ -1,0 +1,781 @@
+{
+  "generated_at": "2026-12-01T00:47:52.214484+03:00",
+  "source": "Django APIClient, PostgreSQL, демонстрационная база, администратор",
+  "responses": [
+    {
+      "method": "GET",
+      "path": "/api/flights/4/",
+      "status": 200,
+      "body": {
+        "id": 4,
+        "route_details": {
+          "id": 2,
+          "origin_details": {
+            "id": 1,
+            "code": "LED",
+            "name": "Пулково",
+            "city": "Санкт-Петербург"
+          },
+          "destination_details": {
+            "id": 3,
+            "code": "KZN",
+            "name": "Казань",
+            "city": "Казань"
+          },
+          "distance": 1200,
+          "origin": 1,
+          "destination": 3
+        },
+        "aircraft_details": {
+          "id": 1,
+          "type_details": {
+            "id": 1,
+            "name": "Airbus A320",
+            "manufacturer": "Airbus",
+            "speed": 840
+          },
+          "airline_details": {
+            "id": 1,
+            "name": "Северные крылья",
+            "code": "NW",
+            "is_airport_owner": true
+          },
+          "registration": "DEMO-320",
+          "seats": 180,
+          "status": "ready",
+          "aircraft_type": 1,
+          "airline": 1
+        },
+        "crew_details": {
+          "id": 1,
+          "name": "Учебный экипаж 1",
+          "employees": [
+            {
+              "id": 1,
+              "age": 41,
+              "username": "pilot",
+              "employments": [
+                {
+                  "id": 1,
+                  "hired_at": "2018-01-01",
+                  "dismissed_at": null,
+                  "employee": 1,
+                  "airline": 1
+                }
+              ],
+              "full_name": "Иванов Алексей Петрович",
+              "birth_date": "1985-05-10",
+              "education": "Высшее авиационное",
+              "experience_years": 10,
+              "passport": "DEMO-PASSPORT-1",
+              "user": 3
+            },
+            {
+              "id": 2,
+              "age": 40,
+              "username": null,
+              "employments": [
+                {
+                  "id": 2,
+                  "hired_at": "2018-01-01",
+                  "dismissed_at": null,
+                  "employee": 2,
+                  "airline": 1
+                }
+              ],
+              "full_name": "Петрова Анна Игоревна",
+              "birth_date": "1986-05-10",
+              "education": "Высшее авиационное",
+              "experience_years": 9,
+              "passport": "DEMO-PASSPORT-2",
+              "user": null
+            },
+            {
+              "id": 3,
+              "age": 39,
+              "username": null,
+              "employments": [
+                {
+                  "id": 3,
+                  "hired_at": "2018-01-01",
+                  "dismissed_at": null,
+                  "employee": 3,
+                  "airline": 1
+                }
+              ],
+              "full_name": "Соколов Дмитрий Олегович",
+              "birth_date": "1987-05-10",
+              "education": "Высшее авиационное",
+              "experience_years": 8,
+              "passport": "DEMO-PASSPORT-3",
+              "user": null
+            },
+            {
+              "id": 4,
+              "age": 38,
+              "username": null,
+              "employments": [
+                {
+                  "id": 4,
+                  "hired_at": "2018-01-01",
+                  "dismissed_at": null,
+                  "employee": 4,
+                  "airline": 1
+                }
+              ],
+              "full_name": "Орлова Елена Андреевна",
+              "birth_date": "1988-05-10",
+              "education": "Высшее авиационное",
+              "experience_years": 7,
+              "passport": "DEMO-PASSPORT-4",
+              "user": null
+            }
+          ],
+          "memberships": [
+            {
+              "id": 1,
+              "employee_details": {
+                "id": 1,
+                "age": 41,
+                "username": "pilot",
+                "employments": [
+                  {
+                    "id": 1,
+                    "hired_at": "2018-01-01",
+                    "dismissed_at": null,
+                    "employee": 1,
+                    "airline": 1
+                  }
+                ],
+                "full_name": "Иванов Алексей Петрович",
+                "birth_date": "1985-05-10",
+                "education": "Высшее авиационное",
+                "experience_years": 10,
+                "passport": "DEMO-PASSPORT-1",
+                "user": 3
+              },
+              "role": "captain",
+              "crew": 1,
+              "employee": 1
+            },
+            {
+              "id": 2,
+              "employee_details": {
+                "id": 2,
+                "age": 40,
+                "username": null,
+                "employments": [
+                  {
+                    "id": 2,
+                    "hired_at": "2018-01-01",
+                    "dismissed_at": null,
+                    "employee": 2,
+                    "airline": 1
+                  }
+                ],
+                "full_name": "Петрова Анна Игоревна",
+                "birth_date": "1986-05-10",
+                "education": "Высшее авиационное",
+                "experience_years": 9,
+                "passport": "DEMO-PASSPORT-2",
+                "user": null
+              },
+              "role": "copilot",
+              "crew": 1,
+              "employee": 2
+            },
+            {
+              "id": 3,
+              "employee_details": {
+                "id": 3,
+                "age": 39,
+                "username": null,
+                "employments": [
+                  {
+                    "id": 3,
+                    "hired_at": "2018-01-01",
+                    "dismissed_at": null,
+                    "employee": 3,
+                    "airline": 1
+                  }
+                ],
+                "full_name": "Соколов Дмитрий Олегович",
+                "birth_date": "1987-05-10",
+                "education": "Высшее авиационное",
+                "experience_years": 8,
+                "passport": "DEMO-PASSPORT-3",
+                "user": null
+              },
+              "role": "navigator",
+              "crew": 1,
+              "employee": 3
+            },
+            {
+              "id": 4,
+              "employee_details": {
+                "id": 4,
+                "age": 38,
+                "username": null,
+                "employments": [
+                  {
+                    "id": 4,
+                    "hired_at": "2018-01-01",
+                    "dismissed_at": null,
+                    "employee": 4,
+                    "airline": 1
+                  }
+                ],
+                "full_name": "Орлова Елена Андреевна",
+                "birth_date": "1988-05-10",
+                "education": "Высшее авиационное",
+                "experience_years": 7,
+                "passport": "DEMO-PASSPORT-4",
+                "user": null
+              },
+              "role": "attendant",
+              "crew": 1,
+              "employee": 4
+            }
+          ]
+        },
+        "stops": [
+          {
+            "id": 1,
+            "airport_details": {
+              "id": 4,
+              "code": "GOJ",
+              "name": "Чкалов",
+              "city": "Нижний Новгород"
+            },
+            "position": 1,
+            "arrival": "2026-12-04T11:00:00+03:00",
+            "departure": "2026-12-04T12:00:00+03:00",
+            "flight": 4,
+            "airport": 4
+          }
+        ],
+        "clearances": [],
+        "free_seats": 0,
+        "occupancy_percent": 100.0,
+        "number": "NW104",
+        "departure": "2026-12-04T10:00:00+03:00",
+        "arrival": "2026-12-04T14:00:00+03:00",
+        "tickets_sold": 180,
+        "status": "planned",
+        "route": 2,
+        "aircraft": 1,
+        "crew": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/crews/1/",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "Учебный экипаж 1",
+        "employees": [
+          {
+            "id": 1,
+            "age": 41,
+            "username": "pilot",
+            "employments": [
+              {
+                "id": 1,
+                "hired_at": "2018-01-01",
+                "dismissed_at": null,
+                "employee": 1,
+                "airline": 1
+              }
+            ],
+            "full_name": "Иванов Алексей Петрович",
+            "birth_date": "1985-05-10",
+            "education": "Высшее авиационное",
+            "experience_years": 10,
+            "passport": "DEMO-PASSPORT-1",
+            "user": 3
+          },
+          {
+            "id": 2,
+            "age": 40,
+            "username": null,
+            "employments": [
+              {
+                "id": 2,
+                "hired_at": "2018-01-01",
+                "dismissed_at": null,
+                "employee": 2,
+                "airline": 1
+              }
+            ],
+            "full_name": "Петрова Анна Игоревна",
+            "birth_date": "1986-05-10",
+            "education": "Высшее авиационное",
+            "experience_years": 9,
+            "passport": "DEMO-PASSPORT-2",
+            "user": null
+          },
+          {
+            "id": 3,
+            "age": 39,
+            "username": null,
+            "employments": [
+              {
+                "id": 3,
+                "hired_at": "2018-01-01",
+                "dismissed_at": null,
+                "employee": 3,
+                "airline": 1
+              }
+            ],
+            "full_name": "Соколов Дмитрий Олегович",
+            "birth_date": "1987-05-10",
+            "education": "Высшее авиационное",
+            "experience_years": 8,
+            "passport": "DEMO-PASSPORT-3",
+            "user": null
+          },
+          {
+            "id": 4,
+            "age": 38,
+            "username": null,
+            "employments": [
+              {
+                "id": 4,
+                "hired_at": "2018-01-01",
+                "dismissed_at": null,
+                "employee": 4,
+                "airline": 1
+              }
+            ],
+            "full_name": "Орлова Елена Андреевна",
+            "birth_date": "1988-05-10",
+            "education": "Высшее авиационное",
+            "experience_years": 7,
+            "passport": "DEMO-PASSPORT-4",
+            "user": null
+          }
+        ],
+        "memberships": [
+          {
+            "id": 1,
+            "employee_details": {
+              "id": 1,
+              "age": 41,
+              "username": "pilot",
+              "employments": [
+                {
+                  "id": 1,
+                  "hired_at": "2018-01-01",
+                  "dismissed_at": null,
+                  "employee": 1,
+                  "airline": 1
+                }
+              ],
+              "full_name": "Иванов Алексей Петрович",
+              "birth_date": "1985-05-10",
+              "education": "Высшее авиационное",
+              "experience_years": 10,
+              "passport": "DEMO-PASSPORT-1",
+              "user": 3
+            },
+            "role": "captain",
+            "crew": 1,
+            "employee": 1
+          },
+          {
+            "id": 2,
+            "employee_details": {
+              "id": 2,
+              "age": 40,
+              "username": null,
+              "employments": [
+                {
+                  "id": 2,
+                  "hired_at": "2018-01-01",
+                  "dismissed_at": null,
+                  "employee": 2,
+                  "airline": 1
+                }
+              ],
+              "full_name": "Петрова Анна Игоревна",
+              "birth_date": "1986-05-10",
+              "education": "Высшее авиационное",
+              "experience_years": 9,
+              "passport": "DEMO-PASSPORT-2",
+              "user": null
+            },
+            "role": "copilot",
+            "crew": 1,
+            "employee": 2
+          },
+          {
+            "id": 3,
+            "employee_details": {
+              "id": 3,
+              "age": 39,
+              "username": null,
+              "employments": [
+                {
+                  "id": 3,
+                  "hired_at": "2018-01-01",
+                  "dismissed_at": null,
+                  "employee": 3,
+                  "airline": 1
+                }
+              ],
+              "full_name": "Соколов Дмитрий Олегович",
+              "birth_date": "1987-05-10",
+              "education": "Высшее авиационное",
+              "experience_years": 8,
+              "passport": "DEMO-PASSPORT-3",
+              "user": null
+            },
+            "role": "navigator",
+            "crew": 1,
+            "employee": 3
+          },
+          {
+            "id": 4,
+            "employee_details": {
+              "id": 4,
+              "age": 38,
+              "username": null,
+              "employments": [
+                {
+                  "id": 4,
+                  "hired_at": "2018-01-01",
+                  "dismissed_at": null,
+                  "employee": 4,
+                  "airline": 1
+                }
+              ],
+              "full_name": "Орлова Елена Андреевна",
+              "birth_date": "1988-05-10",
+              "education": "Высшее авиационное",
+              "experience_years": 7,
+              "passport": "DEMO-PASSPORT-4",
+              "user": null
+            },
+            "role": "attendant",
+            "crew": 1,
+            "employee": 4
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/popular-type/?route_id=1",
+      "status": 200,
+      "body": {
+        "route_id": 1,
+        "results": [
+          {
+            "aircraft__aircraft_type_id": 2,
+            "aircraft__aircraft_type__name": "Boeing 737-800",
+            "flights_count": 3
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/low-occupancy/?threshold=50",
+      "status": 200,
+      "body": {
+        "threshold": 50.0,
+        "results": [
+          {
+            "id": 1,
+            "origin_details": {
+              "id": 1,
+              "code": "LED",
+              "name": "Пулково",
+              "city": "Санкт-Петербург"
+            },
+            "destination_details": {
+              "id": 2,
+              "code": "SVO",
+              "name": "Шереметьево",
+              "city": "Москва"
+            },
+            "distance": 635,
+            "origin": 1,
+            "destination": 2
+          },
+          {
+            "id": 3,
+            "origin_details": {
+              "id": 2,
+              "code": "SVO",
+              "name": "Шереметьево",
+              "city": "Москва"
+            },
+            "destination_details": {
+              "id": 3,
+              "code": "KZN",
+              "name": "Казань",
+              "city": "Казань"
+            },
+            "distance": 720,
+            "origin": 2,
+            "destination": 3
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/flights/1/free-seats/",
+      "status": 200,
+      "body": {
+        "flight_id": 1,
+        "number": "NW101",
+        "status": "planned",
+        "seats": 189,
+        "tickets_sold": 150,
+        "free_seats": 39,
+        "available": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/maintenance/",
+      "status": 200,
+      "body": {
+        "count": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/employees/",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "Северные крылья",
+          "employees_count": 4
+        },
+        {
+          "id": 2,
+          "name": "Волга Авиа",
+          "employees_count": 1
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/fleet/",
+      "status": 200,
+      "body": {
+        "airline": {
+          "id": 1,
+          "name": "Северные крылья",
+          "code": "NW",
+          "is_airport_owner": true
+        },
+        "total_aircraft": 3,
+        "types": [
+          {
+            "id": 1,
+            "name": "Airbus A320",
+            "manufacturer": "Airbus",
+            "speed": 840,
+            "aircraft_count": 1,
+            "aircraft": [
+              {
+                "id": 1,
+                "registration": "DEMO-320",
+                "seats": 180,
+                "status": "ready"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "Boeing 737-800",
+            "manufacturer": "Boeing",
+            "speed": 850,
+            "aircraft_count": 2,
+            "aircraft": [
+              {
+                "id": 2,
+                "registration": "DEMO-737",
+                "seats": 189,
+                "status": "ready"
+              },
+              {
+                "id": 3,
+                "registration": "DEMO-738",
+                "seats": 189,
+                "status": "maintenance"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/practice/skills/",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "title": "Python"
+        },
+        {
+          "id": 2,
+          "title": "Django"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/practice/warriors/professions/",
+      "status": 200,
+      "body": {
+        "count": 3,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "name": "Алексей",
+            "race": "s",
+            "level": 10,
+            "profession": {
+              "id": 1,
+              "title": "Программист",
+              "description": "Разрабатывает программы"
+            }
+          },
+          {
+            "id": 2,
+            "name": "Мария",
+            "race": "d",
+            "level": 30,
+            "profession": {
+              "id": 1,
+              "title": "Программист",
+              "description": "Разрабатывает программы"
+            }
+          },
+          {
+            "id": 3,
+            "name": "Олег",
+            "race": "t",
+            "level": 50,
+            "profession": {
+              "id": 1,
+              "title": "Программист",
+              "description": "Разрабатывает программы"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/practice/warriors/skills/",
+      "status": 200,
+      "body": {
+        "count": 3,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "name": "Алексей",
+            "race": "s",
+            "level": 10,
+            "profession": 1,
+            "skills": [
+              {
+                "id": 1,
+                "title": "Python"
+              }
+            ],
+            "skill_levels": [
+              {
+                "id": 1,
+                "warrior": 1,
+                "skill": 1,
+                "level": 10,
+                "skill_details": {
+                  "id": 1,
+                  "title": "Python"
+                }
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "Мария",
+            "race": "d",
+            "level": 30,
+            "profession": 1,
+            "skills": [
+              {
+                "id": 1,
+                "title": "Python"
+              },
+              {
+                "id": 2,
+                "title": "Django"
+              }
+            ],
+            "skill_levels": [
+              {
+                "id": 2,
+                "warrior": 2,
+                "skill": 1,
+                "level": 30,
+                "skill_details": {
+                  "id": 1,
+                  "title": "Python"
+                }
+              },
+              {
+                "id": 3,
+                "warrior": 2,
+                "skill": 2,
+                "level": 30,
+                "skill_details": {
+                  "id": 2,
+                  "title": "Django"
+                }
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "name": "Олег",
+            "race": "t",
+            "level": 50,
+            "profession": 1,
+            "skills": [
+              {
+                "id": 1,
+                "title": "Python"
+              }
+            ],
+            "skill_levels": [
+              {
+                "id": 4,
+                "warrior": 3,
+                "skill": 1,
+                "level": 50,
+                "skill_details": {
+                  "id": 1,
+                  "title": "Python"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
