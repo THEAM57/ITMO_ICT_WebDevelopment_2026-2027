@@ -1,0 +1,37 @@
+Project Practice32 {
+  database_type: 'PostgreSQL'
+}
+
+Table Profession {
+  id bigint [pk, increment]
+  title varchar(120) [not null, unique]
+  description text [not null]
+}
+
+Table Skill {
+  id bigint [pk, increment]
+  title varchar(120) [not null, unique]
+}
+
+Table Warrior {
+  id bigint [pk, increment]
+  name varchar(120) [not null]
+  race varchar(1) [not null, note: 's=Студент; d=Разработчик; t=Тимлид']
+  level integer [not null, default: 0, note: '>= 0']
+  profession_id bigint [null]
+}
+
+Table SkillOfWarrior {
+  id bigint [pk, increment]
+  warrior_id bigint [not null]
+  skill_id bigint [not null]
+  level integer [not null, default: 0, note: '>= 0']
+
+  indexes {
+    (warrior_id, skill_id) [unique, name: 'unique_warrior_skill']
+  }
+}
+
+Ref: Warrior.profession_id > Profession.id [delete: set null]
+Ref: SkillOfWarrior.warrior_id > Warrior.id [delete: cascade]
+Ref: SkillOfWarrior.skill_id > Skill.id [delete: cascade]

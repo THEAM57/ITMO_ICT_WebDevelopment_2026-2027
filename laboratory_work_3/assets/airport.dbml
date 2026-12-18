@@ -1,0 +1,173 @@
+Project AirportLab {
+  database_type: 'PostgreSQL'
+}
+
+Table User {
+  id integer [pk, increment]
+  password varchar(128) [not null]
+  last_login timestamptz [null]
+  is_superuser boolean [not null, default: false]
+  username varchar(150) [not null, unique]
+  first_name varchar(150) [not null]
+  last_name varchar(150) [not null]
+  email varchar(254) [not null]
+  is_staff boolean [not null, default: false]
+  is_active boolean [not null, default: true]
+  date_joined timestamptz [not null]
+}
+
+Table Airline {
+  id bigint [pk, increment]
+  name varchar(150) [not null, unique]
+  code varchar(3) [not null, unique]
+  is_airport_owner boolean [not null, default: false]
+
+  Note: 'At most one company may have is_airport_owner=true.'
+}
+
+Table AircraftType {
+  id bigint [pk, increment]
+  name varchar(100) [not null, unique]
+  manufacturer varchar(100) [not null]
+  speed smallint [not null, note: '>= 0']
+
+  Note: 'speed >= 1; used model characteristics are immutable.'
+}
+
+Table Aircraft {
+  id bigint [pk, increment]
+  registration varchar(20) [not null, unique]
+  aircraft_type_id bigint [not null]
+  airline_id bigint [not null]
+  seats smallint [not null, note: '>= 0']
+  status varchar(15) [not null, default: 'ready', note: 'ready=Исправен; maintenance=В ремонте']
+
+  Note: 'seats >= 1. Capacity belongs to a specific aircraft and is frozen after departure.'
+}
+
+Table Airport {
+  id bigint [pk, increment]
+  code varchar(3) [not null, unique]
+  name varchar(150) [not null]
+  city varchar(100) [not null]
+}
+
+Table Route {
+  id bigint [pk, increment]
+  origin_id bigint [not null]
+  destination_id bigint [not null]
+  distance integer [not null, note: '>= 0']
+
+  indexes {
+    (origin_id, destination_id) [unique, name: 'unique_route']
+  }
+
+  Note: 'origin_id != destination_id; distance >= 1.'
+}
+
+Table Employee {
+  id bigint [pk, increment]
+  user_id integer [null, unique]
+  full_name varchar(200) [not null]
+  birth_date date [not null]
+  education varchar(200) [not null]
+  experience_years smallint [not null, default: 0, note: '>= 0']
+  passport varchar(30) [not null, unique]
+
+  Note: 'Personal card. Optional one-to-one account; employment history is separate.'
+}
+
+Table Employment {
+  id bigint [pk, increment]
+  employee_id bigint [not null]
+  airline_id bigint [not null]
+  hired_at date [not null]
+  dismissed_at date [null]
+
+  indexes {
+    (employee_id, hired_at) [unique, name: 'unique_employee_hire']
+  }
+
+  Note: 'Employment interval [hired_at, dismissed_at). No overlaps for one employee; closed periods are immutable.'
+}
+
+Table Crew {
+  id bigint [pk, increment]
+  name varchar(100) [not null, unique]
+}
+
+Table CrewMember {
+  id bigint [pk, increment]
+  crew_id bigint [not null]
+  employee_id bigint [not null]
+  role varchar(15) [not null, note: 'captain=Командир; copilot=Второй пилот; navigator=Штурман; attendant=Бортпроводник']
+
+  indexes {
+    (crew_id, employee_id) [unique, name: 'unique_crew_employee']
+  }
+
+  Note: 'Only one captain, copilot and navigator per crew; multiple attendants are allowed.'
+}
+
+Table Flight {
+  id bigint [pk, increment]
+  number varchar(20) [not null]
+  route_id bigint [not null]
+  aircraft_id bigint [not null]
+  crew_id bigint [not null]
+  departure timestamptz [not null]
+  arrival timestamptz [not null]
+  tickets_sold smallint [not null, default: 0, note: '>= 0']
+  status varchar(15) [not null, default: 'planned', note: 'planned=Запланирован; departed=Вылетел; completed=Завершён; cancelled=Отменён']
+
+  indexes {
+    (number, departure) [unique, name: 'unique_flight_departure']
+  }
+
+  Note: 'arrival > departure; tickets_sold <= aircraft capacity; schedules must not overlap.'
+}
+
+Table TransitStop {
+  id bigint [pk, increment]
+  flight_id bigint [not null]
+  airport_id bigint [not null]
+  position smallint [not null, note: '>= 0']
+  arrival timestamptz [not null]
+  departure timestamptz [not null]
+
+  indexes {
+    (flight_id, position) [unique, name: 'unique_transit_position']
+  }
+
+  Note: 'departure > arrival; position >= 1; transit times must be inside the flight interval.'
+}
+
+Table FlightClearance {
+  id bigint [pk, increment]
+  flight_id bigint [not null]
+  employee_id bigint [not null]
+  approved boolean [not null, default: false]
+  checked_at timestamptz [not null]
+  note varchar(300) [not null]
+
+  indexes {
+    (flight_id, employee_id) [unique, name: 'unique_flight_clearance']
+  }
+}
+
+Ref: Aircraft.aircraft_type_id > AircraftType.id [delete: restrict]
+Ref: Aircraft.airline_id > Airline.id [delete: restrict]
+Ref: Route.origin_id > Airport.id [delete: restrict]
+Ref: Route.destination_id > Airport.id [delete: restrict]
+Ref: Employee.user_id - User.id [delete: restrict]
+Ref: Employment.employee_id > Employee.id [delete: restrict]
+Ref: Employment.airline_id > Airline.id [delete: restrict]
+Ref: CrewMember.crew_id > Crew.id [delete: cascade]
+Ref: CrewMember.employee_id > Employee.id [delete: restrict]
+Ref: Flight.route_id > Route.id [delete: restrict]
+Ref: Flight.aircraft_id > Aircraft.id [delete: restrict]
+Ref: Flight.crew_id > Crew.id [delete: restrict]
+Ref: TransitStop.flight_id > Flight.id [delete: cascade]
+Ref: TransitStop.airport_id > Airport.id [delete: restrict]
+Ref: FlightClearance.flight_id > Flight.id [delete: cascade]
+Ref: FlightClearance.employee_id > Employee.id [delete: restrict]

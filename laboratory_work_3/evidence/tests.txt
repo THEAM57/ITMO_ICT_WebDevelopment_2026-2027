@@ -1,0 +1,100 @@
+Creating test database for alias 'default' ('test_airport_db')...
+Found 57 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: djoser, messages, rest_framework, staticfiles
+  Apply all migrations: admin, airport, auth, authtoken, cars, contenttypes, sessions, warriors
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying airport.0001_initial... OK
+  Applying airport.0002_protect_domain_values... OK
+  Applying airport.0003_employment_history_and_aircraft_capacity... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying authtoken.0001_initial... OK
+  Applying authtoken.0002_auto_20160226_1747... OK
+  Applying authtoken.0003_tokenproxy... OK
+  Applying authtoken.0004_alter_tokenproxy_options... OK
+  Applying cars.0001_initial... OK
+  Applying sessions.0001_initial... OK
+  Applying warriors.0001_initial...test_completed_flight_keeps_aircraft_type (airport.test_constraints.ConstraintTests.test_completed_flight_keeps_aircraft_type) ... ok
+test_completed_flight_keeps_capacity_and_occupancy (airport.test_constraints.ConstraintTests.test_completed_flight_keeps_capacity_and_occupancy) ... ok
+test_departed_flight_keeps_technical_characteristics (airport.test_constraints.ConstraintTests.test_departed_flight_keeps_technical_characteristics) ... ok
+test_invalid_status_and_role_rejected_by_database (airport.test_constraints.ConstraintTests.test_invalid_status_and_role_rejected_by_database) ... ok
+test_one_captain_and_multiple_attendants (airport.test_constraints.ConstraintTests.test_one_captain_and_multiple_attendants) ... ok
+test_planned_flight_allows_capacity_change_within_ticket_limit (airport.test_constraints.ConstraintTests.test_planned_flight_allows_capacity_change_within_ticket_limit) ... ok
+test_repeated_flight_number_preserves_both_events (airport.test_constraints.ConstraintTests.test_repeated_flight_number_preserves_both_events) ... ok
+test_seed_on_later_day_preserves_schedule (airport.test_constraints.ConstraintTests.test_seed_on_later_day_preserves_schedule) ... ok
+test_zero_transit_position_rejected_by_database (airport.test_constraints.ConstraintTests.test_zero_transit_position_rejected_by_database) ... ok
+test_account_cannot_be_assigned_to_two_employees (airport.test_employment.EmploymentTests.test_account_cannot_be_assigned_to_two_employees) ... ok
+test_closed_employment_cannot_be_rewritten_or_deleted (airport.test_employment.EmploymentTests.test_closed_employment_cannot_be_rewritten_or_deleted) ... ok
+test_employee_account_can_only_read_own_profile (airport.test_employment.EmploymentTests.test_employee_account_can_only_read_own_profile) ... ok
+test_employment_crud_for_unused_open_period (airport.test_employment.EmploymentTests.test_employment_crud_for_unused_open_period) ... ok
+test_future_employment_does_not_inflate_current_count (airport.test_employment.EmploymentTests.test_future_employment_does_not_inflate_current_count) ... ok
+test_overlap_rejected_by_api_and_database (airport.test_employment.EmploymentTests.test_overlap_rejected_by_api_and_database) ... ok
+test_rehire_keeps_previous_company_and_dates (airport.test_employment.EmploymentTests.test_rehire_keeps_previous_company_and_dates) ... ok
+test_same_model_can_have_different_seat_configurations (airport.test_employment.EmploymentTests.test_same_model_can_have_different_seat_configurations) ... ok
+test_aircraft_capacity_update (airport.tests.AirportAPITests.test_aircraft_capacity_update) ... ok
+test_anonymous_denied (airport.tests.AirportAPITests.test_anonymous_denied) ... ok
+test_cancel_releases_schedule (airport.tests.AirportAPITests.test_cancel_releases_schedule) ... ok
+test_clearance_for_nonmember (airport.tests.AirportAPITests.test_clearance_for_nonmember) ... ok
+test_crew_history_and_clearances_protected (airport.tests.AirportAPITests.test_crew_history_and_clearances_protected) ... ok
+test_crud_all_resources (airport.tests.AirportAPITests.test_crud_all_resources) ... ok
+test_dispatch_and_complete (airport.tests.AirportAPITests.test_dispatch_and_complete) ... ok
+test_dispatch_dismissed_employee (airport.tests.AirportAPITests.test_dispatch_dismissed_employee) ... ok
+test_dispatch_maintenance (airport.tests.AirportAPITests.test_dispatch_maintenance) ... ok
+test_dispatch_missing_crew_role (airport.tests.AirportAPITests.test_dispatch_missing_crew_role) ... ok
+test_dispatch_unapproved_clearance (airport.tests.AirportAPITests.test_dispatch_unapproved_clearance) ... ok
+test_dispatch_without_clearance (airport.tests.AirportAPITests.test_dispatch_without_clearance) ... ok
+test_employee_dismissal_and_dates (airport.tests.AirportAPITests.test_employee_dismissal_and_dates) ... ok
+test_fleet_report (airport.tests.AirportAPITests.test_fleet_report) ... ok
+test_flight_capacity_and_dates (airport.tests.AirportAPITests.test_flight_capacity_and_dates) ... ok
+test_flight_list_does_not_repeat_staff_queries (airport.tests.AirportAPITests.test_flight_list_does_not_repeat_staff_queries) ... ok
+test_flight_overlap (airport.tests.AirportAPITests.test_flight_overlap) ... ok
+test_free_seats (airport.tests.AirportAPITests.test_free_seats) ... ok
+test_low_occupancy_strict_threshold (airport.tests.AirportAPITests.test_low_occupancy_strict_threshold) ... ok
+test_maintenance_and_active_employees (airport.tests.AirportAPITests.test_maintenance_and_active_employees) ... ok
+test_nested_one_to_many_and_many_to_many (airport.tests.AirportAPITests.test_nested_one_to_many_and_many_to_many) ... ok
+test_popular_type (airport.tests.AirportAPITests.test_popular_type) ... ok
+test_popular_type_tie_empty_and_cancelled (airport.tests.AirportAPITests.test_popular_type_tie_empty_and_cancelled) ... ok
+test_protected_delete_and_unique_constraints (airport.tests.AirportAPITests.test_protected_delete_and_unique_constraints) ... ok
+test_registration_cannot_grant_staff (airport.tests.AirportAPITests.test_registration_cannot_grant_staff) ... ok
+test_registration_login_me_logout (airport.tests.AirportAPITests.test_registration_login_me_logout) ... ok
+test_seed_preserves_existing_password (airport.tests.AirportAPITests.test_seed_preserves_existing_password) ... ok
+test_shared_employee_overlap (airport.tests.AirportAPITests.test_shared_employee_overlap) ... ok
+test_student_read_and_staff_write (airport.tests.AirportAPITests.test_student_read_and_staff_write) ... ok
+test_transit_validation_and_flight_reschedule (airport.tests.AirportAPITests.test_transit_validation_and_flight_reschedule) ... ok
+test_all_queries_and_idempotent_population (cars.tests.ORMPracticeTests.test_all_queries_and_idempotent_population) ... ok
+test_license_is_one_to_one (cars.tests.ORMPracticeTests.test_license_is_one_to_one) ... ok
+test_ownership_dates_checked_by_database (cars.tests.ORMPracticeTests.test_ownership_dates_checked_by_database) ... ok
+test_repeat_ownership_preserves_previous_period (cars.tests.ORMPracticeTests.test_repeat_ownership_preserves_previous_period) ... ok
+test_nested_lists_and_detail (warriors.tests.WarriorPracticeTests.test_nested_lists_and_detail) ... ok
+test_profession_and_skill_link_crud (warriors.tests.WarriorPracticeTests.test_profession_and_skill_link_crud) ... ok
+test_profession_deletion_preserves_warrior_and_skills (warriors.tests.WarriorPracticeTests.test_profession_deletion_preserves_warrior_and_skills) ... ok
+test_skill_api_view (warriors.tests.WarriorPracticeTests.test_skill_api_view) ... ok
+test_skill_deletion_preserves_warrior_and_profession (warriors.tests.WarriorPracticeTests.test_skill_deletion_preserves_warrior_and_profession) ... ok
+test_warrior_create_update_delete (warriors.tests.WarriorPracticeTests.test_warrior_create_update_delete) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 5.214s
+
+OK
+Destroying test database for alias 'default' ('test_airport_db')...
+ OK
+System check identified no issues (0 silenced).

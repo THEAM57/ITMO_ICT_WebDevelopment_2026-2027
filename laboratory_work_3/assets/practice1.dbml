@@ -1,0 +1,46 @@
+Project Practice31 {
+  database_type: 'PostgreSQL'
+}
+
+Table Owner {
+  id bigint [pk, increment]
+  first_name varchar(100) [not null]
+  last_name varchar(100) [not null]
+  birth_date date [not null]
+  passport varchar(30) [not null, unique]
+  address varchar(200) [not null]
+}
+
+Table Car {
+  id bigint [pk, increment]
+  registration varchar(20) [not null, unique]
+  brand varchar(100) [not null]
+  model varchar(100) [not null]
+  color varchar(50) [not null]
+}
+
+Table License {
+  id bigint [pk, increment]
+  owner_id bigint [not null, unique]
+  number varchar(20) [not null, unique]
+  issued_at date [not null]
+  category varchar(10) [not null, default: 'B']
+}
+
+Table Ownership {
+  id bigint [pk, increment]
+  owner_id bigint [not null]
+  car_id bigint [not null]
+  date_from date [not null]
+  date_to date [null]
+
+  indexes {
+    (owner_id, car_id, date_from) [unique, name: 'unique_ownership']
+  }
+
+  Note: 'date_to is null or date_to >= date_from.'
+}
+
+Ref: License.owner_id - Owner.id [delete: cascade]
+Ref: Ownership.owner_id > Owner.id [delete: cascade]
+Ref: Ownership.car_id > Car.id [delete: cascade]
