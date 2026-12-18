@@ -10,7 +10,9 @@
 | --- | --- | --- |
 | `POST /auth/users/` | `username`, `password`, `re_password`; необязательно `email` | HTTP 201, созданный пользователь |
 | `POST /auth/token/login/` | `username`, `password` | HTTP 200, `auth_token` |
-| `GET /auth/users/me/` | Заголовок с токеном | HTTP 200, текущий пользователь |
+| `GET /auth/users/me/` | Заголовок с токеном | HTTP 200, текущий пользователь с признаком `is_staff` |
+| `PATCH /auth/users/me/` | Заголовок с токеном, `email` | HTTP 200, обновлённый профиль. Поле `is_staff` доступно только для чтения |
+| `POST /auth/users/set_password/` | Заголовок с токеном, `current_password`, `new_password` | HTTP 204, пароль изменён |
 | `POST /auth/token/logout/` | Заголовок с токеном | HTTP 204, токен удалён |
 
 ```bash

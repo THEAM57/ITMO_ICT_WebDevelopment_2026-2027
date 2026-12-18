@@ -2,12 +2,19 @@ from copy import copy
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db.models import Q
+from djoser.serializers import UserSerializer
 from rest_framework import serializers
 
 from .models import (
     Aircraft, AircraftType, Airline, Airport, Crew, CrewMember, Employee, Employment,
     Flight, FlightClearance, Route, TransitStop,
 )
+
+
+class CurrentUserSerializer(UserSerializer):
+    class Meta(UserSerializer.Meta):
+        fields = UserSerializer.Meta.fields + ('is_staff',)
+        read_only_fields = UserSerializer.Meta.read_only_fields + ('is_staff',)
 
 
 class ValidatedModelSerializer(serializers.ModelSerializer):

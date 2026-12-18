@@ -5,6 +5,10 @@ exclude_docs: |
   laboratory_work_3/.local_review/
   laboratory_work_3/for_teacher/
   laboratory_work_3/*_feedback.zip
+  laboratory_work_4/practice_vue/node_modules/
+  laboratory_work_4/practice_vue/dist/
+  laboratory_work_4/airport_client/node_modules/
+  laboratory_work_4/airport_client/dist/
 theme:
   name: material
   language: ru
@@ -20,3 +24,7 @@ nav:
       - Документация API: laboratory_work_3/api.md
       - Практическая 3.1: laboratory_work_3/practice1.md
       - Практическая 3.2: laboratory_work_3/practice2.md
+  - ЛР4:
+      - Клиент аэропорта: laboratory_work_4/report.md
+      - Практическая 4.2: laboratory_work_4/practice2.md
+      - Практическая 4.3: laboratory_work_4/practice3.md

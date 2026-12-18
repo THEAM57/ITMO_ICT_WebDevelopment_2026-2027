@@ -13,6 +13,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'corsheaders',
     'rest_framework',
     'rest_framework.authtoken',
     'djoser',
@@ -22,6 +23,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -30,6 +32,12 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+CORS_ALLOWED_ORIGINS = [
+    'http://127.0.0.1:5173', 'http://localhost:5173',
+    'http://127.0.0.1:5180', 'http://localhost:5180',
+] if DEBUG else []
+CORS_URLS_REGEX = r'^/(api|auth|practice)/'
 
 ROOT_URLCONF = 'airport_project.urls'
 TEMPLATES = [{
@@ -74,7 +82,10 @@ REST_FRAMEWORK = {
     ],
     'EXCEPTION_HANDLER': 'airport.exceptions.api_exception_handler',
 }
-DJOSER = {'USER_CREATE_PASSWORD_RETYPE': True}
+DJOSER = {
+    'USER_CREATE_PASSWORD_RETYPE': True,
+    'SERIALIZERS': {'current_user': 'airport.serializers.CurrentUserSerializer'},
+}
 LANGUAGE_CODE = 'ru-ru'
 TIME_ZONE = 'Europe/Moscow'
 USE_I18N = True

@@ -52,6 +52,33 @@ class AirportAPITests(APITestCase):
         self.assertFalse(user.is_staff)
         self.assertFalse(user.is_superuser)
 
+    def test_profile_email_update_cannot_grant_staff(self):
+        self.assertTrue(self.client.get('/auth/users/me/').data['is_staff'])
+        self.client.force_authenticate(self.student)
+        response = self.client.patch('/auth/users/me/', {
+            'email': 'updated@example.com', 'is_staff': True,
+        })
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data['email'], 'updated@example.com')
+        self.assertFalse(response.data['is_staff'])
+        self.assertEqual(self.client.get('/api/flights/').status_code, 403)
+
+    def test_profile_password_change_requires_current_password(self):
+        self.client.force_authenticate(self.student)
+        path = '/auth/users/set_password/'
+        new_password = 'NewStudentPassword2027!'
+        response = self.client.post(path, {'current_password': 'incorrect', 'new_password': new_password})
+        self.assertEqual(response.status_code, 400, response.data)
+        response = self.client.post(path, {
+            'current_password': 'AirportDemo2026!', 'new_password': new_password,
+        })
+        self.assertEqual(response.status_code, 204, response.data)
+        self.client.force_authenticate(None)
+        response = self.client.post('/auth/token/login/', {
+            'username': 'student', 'password': new_password,
+        })
+        self.assertEqual(response.status_code, 200, response.data)
+
     def test_anonymous_denied(self):
         self.client.force_authenticate(None)
         for path in ['/api/airlines/', '/api/analytics/maintenance/', '/practice/skills/']:
